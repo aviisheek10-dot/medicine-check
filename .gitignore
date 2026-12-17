@@ -1,0 +1,27 @@
+db.sqlite3
+__pycache__/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/

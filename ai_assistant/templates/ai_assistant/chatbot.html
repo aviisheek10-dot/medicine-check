@@ -1,0 +1,127 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCheck AI</title>
+
+    <link rel="stylesheet"
+          href="{% static 'ai_assistant/css/chatbot.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h2>MedCheck AI</h2>
+        <p>Your medicine information assistant</p>
+    </header>
+
+    <!-- Medicine Search -->
+    <section class="medicine-search">
+
+        <h3>Search Medicine Information</h3>
+
+        <form method="GET" action="/" class="search-form">
+            <input
+                type="text"
+                name="q"
+                placeholder="Enter medicine name..."
+                value="{{ query }}"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <p class="search-error">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+            <div class="search-result">
+
+                <h3>{{ result.name }}</h3>
+                {% if result.ai_simplified %}
+    <p class="ai-notice">
+        <strong>Easy explanation:</strong>
+        Information simplified by AI from the medicine source.
+        Please check the original source for important medical decisions.
+    </p>
+{% endif %}
+
+                {% if result.generic %}
+                    <p><strong>Generic name:</strong> {{ result.generic }}</p>
+                {% endif %}
+
+                {% for section, details in result.sections.items %}
+                    <div class="medicine-section">
+
+        <h4>{{ section }}</h4>
+
+        <ul class="medicine-points">
+            {% for detail in details %}
+                <li>{{ detail }}</li>
+            {% empty %}
+                <li>Information not available.</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+                {% endfor %}
+
+                <p>
+                    <strong>Source:</strong> {{ result.source }}
+                </p>
+
+            </div>
+        {% endif %}
+
+    </section>
+
+    <!-- AI Chatbot -->
+    <section class="chat-section">
+
+        <h3>Ask MedCheck AI</h3>
+
+        <div class="messages" id="messages">
+            <div class="message bot">
+                Hello! Welcome to MedCheck.
+
+                Ask me about medicine uses, ingredients,
+                side effects, and warnings.
+            </div>
+        </div>
+
+        <div class="input-area"
+             data-chat-url="{% url 'chatbot_message' %}">
+
+            {% csrf_token %}
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Ask about a medicine..."
+            >
+
+            <button id="sendButton" type="button">
+                Send
+            </button>
+
+        </div>
+
+    </section>
+
+    <footer class="disclaimer">
+        Medical information is for educational purposes only.
+        Always consult a qualified doctor or pharmacist.
+    </footer>
+
+</div>
+
+<script src="{% static 'ai_assistant/js/chatbot.js' %}"></script>
+
+</body>
+</html>
